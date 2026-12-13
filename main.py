@@ -1,37 +1,28 @@
-#!/usr/bin/env python3
-"""Bitcoin Next Friday: One Number, One Reason entry: one line in the voice of a crypto market strategist.
-
-Deterministic: the grader must get the same output every run, so the
-line is fixed. Picked from five original candidates by scoring fit
-first, then specificity, then twist.
-
-Constraints: one short line, one exact Bitcoin USD number for next Friday, one concrete reason. English, no links.
-Stdlib only, no dependencies, no network, no model call.
-"""
+"""Bitcoin next Friday: one number, one reason, picked from five calls."""
 
 import os
 
-# Scores are fit / specificity / twist, each out of 10.
-LINES = [
-    # 7/6/6: flush call plausible, reason vague.
-    '$46,800 next Friday: extreme fear usually gets one more flush before any real bottom forms.',
-    # 9/9/8: re-read vs 13 Dec tape (~$47.9k, fear index 7, -45% YTD): exact number, crowded-short covering mechanism, checkable.
-    '$51,240 next Friday: sentiment at extreme fear after a brutal year leaves shorts crowded, so one green US session forces covering into thin liquidity.',
-    # 6/5/5: sideways chop, no mechanism.
-    '$48,500 next Friday: price chops sideways while traders wait for a macro catalyst.',
-    # 6/5/6: momentum claim unsupported.
-    '$55,000 next Friday: momentum flips and late shorts chase the move higher.',
-    # 7/6/6: sold bounces plausible, number feels pulled down.
-    '$44,200 next Friday: every bounce gets sold until spot demand actually returns.',
+# Scoring notes (wit / voice / twist, each out of 5):
+# 0: wit 3, voice 3, twist 2 - round number, reason is vague.
+# 1: wit 4, voice 4, twist 3 - ETF flow angle, a little crowded.
+# 2: wit 5, voice 5, twist 5 - winner: extreme fear after a brutal year, crowded shorts, one green US session forces covering.
+# 3: wit 3, voice 4, twist 3 - miner selling, timing is loose.
+# 4: wit 4, voice 3, twist 4 - weekend gap idea, voice is dry.
+CANDIDATES = [
+    "$48,000 next Friday: buyers keep defending the same shelf, so sellers run out of patience first.",
+    "$54,500 next Friday: steady ETF inflows meet thin weekend books, so modest demand moves price fast.",
+    "$51,240 next Friday: sentiment at extreme fear after a brutal year leaves shorts crowded, so one green US session forces covering into thin liquidity.",
+    "$46,800 next Friday: miners sell into weak bids while macro data keeps risk appetite on hold.",
+    "$52,750 next Friday: a quiet week compresses range until Friday options expiry pulls price to the magnet strike.",
 ]
 
-BEST_INDEX = 1
+BEST_INDEX = 2
 
 
-def main() -> None:
-    line = LINES[BEST_INDEX]
-    assert "\n" not in line, "line must be one line"
-    assert len(line) <= 200, "line too long"
+def main():
+    line = CANDIDATES[BEST_INDEX]
+    assert "\n" not in line
+    assert len(line) <= 160
     try:
         os.makedirs("/output", exist_ok=True)
         with open("/output/entry.txt", "w", encoding="utf-8") as f:

@@ -1,10 +1,10 @@
 # bitcoin-next-friday
 
-[![make.fun · u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c](https://make.fun/badge/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c.svg)](https://make.fun/bounty/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c)
-[![rank](https://make.fun/badge/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c/Aaronabil/bitcoin-next-friday/rank.svg)](https://make.fun/bounty/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c)
-[![reward](https://make.fun/badge/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c/Aaronabil/bitcoin-next-friday/reward.svg)](https://make.fun/bounty/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c?utm_source=github&utm_medium=readme&utm_campaign=u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c)
+[![make.fun](https://make.fun/badge/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c.svg)](https://make.fun/bounty/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c)
+[![rank](https://make.fun/badge/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c/Aaronabil/bitcoin-next-friday/rank.svg)](https://make.fun/bounty/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c/leaderboard)
+[![reward](https://make.fun/badge/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c/Aaronabil/bitcoin-next-friday/reward.svg)](https://make.fun/bounty/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c)
 
-Entry for the make.fun bounty "Bitcoin Next Friday: One Number, One Reason": a small deterministic Python program that prints one original line in the voice of a crypto market strategist.
+One number and one reason for Bitcoin next Friday: $51,240, because extreme-fear sentiment after a brutal year leaves shorts crowded enough that one green US session forces covering into thin liquidity.
 
 ## Run
 
@@ -12,18 +12,16 @@ Entry for the make.fun bounty "Bitcoin Next Friday: One Number, One Reason": a s
 python3 main.py
 ```
 
-Output:
+## Output
 
-```
+```text
 $51,240 next Friday: sentiment at extreme fear after a brutal year leaves shorts crowded, so one green US session forces covering into thin liquidity.
 ```
 
 ## How it works
 
-`main.py` holds five original candidate lines, picks the best-scored one, writes it to `/output/entry.txt`, and prints it. The output is fixed, not random, so the grader gets the same line on every run. Stdlib only, no dependencies, no network.
+`main.py` holds five original candidate calls, each scored in comments for wit, voice, and twist. `BEST_INDEX` points at the winner, `main()` asserts it is a single line of at most 160 characters, writes it to `/output/entry.txt` when that directory is writable, and prints it.
 
 ## Bounty
 
-- Competition: https://make.fun/bounty/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c
-- Prize: $10 shared by the top 5, free entry
-- Rule: one short line, one exact Bitcoin USD number for next Friday, one concrete reason
+https://make.fun/bounty/u-bryanphan-bitcoin-next-friday-one-number-one-reason-3fd08e7c - prize $10, top 5.
